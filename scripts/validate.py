@@ -232,7 +232,7 @@ def check_relative_links(errors: list[str]) -> int:
         if p.is_file():
             doc_files.append(p)
     doc_files.extend(sorted((ROOT / "rfcs").glob("*.md")))
-    doc_files.extend(sorted((ROOT / "snippets").glob("*.md")))
+    doc_files.extend(sorted((ROOT / "snippets").rglob("*.md")))
 
     checked = 0
     for path in doc_files:

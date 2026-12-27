@@ -6,7 +6,7 @@ Instructions for AI agents working in the `rfcs` repository.
 
 - `rfcs/` — Specification documents (`0000-template.md`, `0001-human-ai-markdown-interfaces.md`, ...). Use 4-digit zero-padded, lowercase kebab-case filenames.
 - `examples/<rfc-id>/` — Standalone, runnable example files corresponding to each RFC (e.g., `examples/0001/*.io.md`).
-- `snippets/` — Copy-paste snippets intended for consuming repositories (e.g., `snippets/AGENTS.md`).
+- `snippets/<rfc-id>/` — Copy-paste snippets intended for consuming repositories (e.g., `snippets/0001/AGENTS.md`).
 - `scripts/validate.py` — Zero-dependency validator (Python 3 stdlib only).
 - `README.md` — Repository overview and RFC status index table (`ID | Title | Status | Created`).
 - `CONTRIBUTING.md` — RFC lifecycle (`Draft` → `Accepted` → `Superseded`) and review process.
@@ -18,14 +18,11 @@ Instructions for AI agents working in the `rfcs` repository.
 3. **Keep RFCs minimal and focused.** Avoid boilerplate, marketing language, and scope creep. Start new RFCs by copying `rfcs/0000-template.md`.
 4. **Keep index and snippets in sync.**
    - When adding a new RFC or changing its `Status`, update the status table in `README.md`.
-   - When updating normative rules or examples inside an RFC, update the corresponding files in `examples/<rfc-id>/` and `snippets/` if affected.
+   - When updating normative rules or examples inside an RFC, update the corresponding files in `examples/<rfc-id>/` and `snippets/<rfc-id>/` if affected.
 
 ## Working with `*.io.md` Files (RFC-0001)
 
-- Any `*.io.md` file is a human-owned interface contract governed by `rfcs/0001-human-ai-markdown-interfaces.md`.
-- **MUST** read and evaluate the YAML frontmatter header (`purpose`, `rules`) before processing or editing the file.
-- **MUST** follow all `rules` and section-level constraints strictly. Only modify designated writable output fences; treat everything outside them (and any reference/read-only fences) as read-only unless explicitly instructed otherwise by the developer.
-- When tools/shell execution are available, **SHOULD** verify deterministic constraints (`max_chars`, `min_chars`, line breaks, `exclude`, valid JSON/YAML, balanced code fences) programmatically rather than by estimation.
+- **MUST** read and follow `rfcs/0001-human-ai-markdown-interfaces.md` before processing or editing any `*.io.md` file; if a requirement is ambiguous, ask the developer before editing.
 
 ## Verification Before Finishing
 
