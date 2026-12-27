@@ -1,93 +1,98 @@
-# RFCs
+# rfcs
 
+Lightweight, pragmatic RFCs for human–AI software engineering workflows and conventions — published by **[ricebean.net](https://ricebean.net)** for open discussion and adoption.
 
+This repository focuses on conventions that are:
 
-## Getting started
+- **Minimal by design** — easy to adopt on Day 1 and easier to extend later than to shrink.
+- **Git-native & tool-optional** — plain Markdown, version control, and zero mandatory Day-1 tooling.
+- **Domain-agnostic** — reusable across teams, languages, and agent ecosystems without vendor lock-in.
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+## RFC Index
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+| ID | Title | Status | Created |
+| --- | --- | --- | --- |
+| `0001` | [Human-AI Markdown Interfaces (`*.io.md`)](rfcs/0001-human-ai-markdown-interfaces.md) | `Draft` | 2026-12-27 |
 
-## Add your files
+**Lifecycle:** `Draft` (active iteration & real-world validation) → `Accepted` (stable convention) → `Superseded` (replaced by a newer RFC).
 
-* [Create](https://docs.gitlab.com/user/project/repository/web_editor/#create-a-file) or [upload](https://docs.gitlab.com/user/project/repository/web_editor/#upload-a-file) files
-* [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+## At a Glance — RFC-0001 (`*.io.md`)
 
+RFC-0001 defines human-owned Markdown files with a minimal 2-key YAML frontmatter header (`purpose`, `rules`) and designated fenced output blocks so AI agents know exactly *what* to prepare and *where* they may write:
+
+````markdown
+---
+purpose: >
+  Prepare release summary copy for human review and publishing.
+rules:
+  - Ground all claims in CHANGELOG.md and README.md.
+  - Only edit designated output code blocks.
+---
+
+## Social Teaser
+
+- **format:** `plain-single-paragraph` | **max_chars:** `280` | **exclude:** `beta`
+
+```text
+v2.4.0 is out with streaming CSV exports and configurable retry backoff.
 ```
-cd existing_repo
-git remote add origin https://gitlab.com/ricebean-net/internal/rfcs.git
-git branch -M main
-git push -uf origin main
+````
+
+### Quick Start
+
+1. Copy the rule block from [`snippets/AGENTS.md`](snippets/AGENTS.md) into your repository's `AGENTS.md`.
+2. Browse the standalone worked examples in [`examples/0001/`](examples/0001/):
+   - [`RELEASE_BRIEF.io.md`](examples/0001/RELEASE_BRIEF.io.md) — constrained publishing brief
+   - [`SYSTEM_FACTS.io.md`](examples/0001/SYSTEM_FACTS.io.md) — cross-repo AI-to-AI factsheet export
+   - [`DESIGN_REVIEW.io.md`](examples/0001/DESIGN_REVIEW.io.md) — iterative human–AI review collaboration
+3. Read the full draft specification in [`rfcs/0001-human-ai-markdown-interfaces.md`](rfcs/0001-human-ai-markdown-interfaces.md).
+
+## Repository Structure
+
+```text
+rfcs/
+├── rfcs/
+│   ├── 0000-template.md                       # Minimal starter template for new RFCs
+│   └── 0001-human-ai-markdown-interfaces.md   # RFC-0001: Human-AI Markdown Interfaces (*.io.md)
+├── examples/
+│   └── 0001/                                  # Standalone *.io.md examples from RFC-0001
+├── snippets/
+│   └── AGENTS.md                              # Copy-paste rule block for consuming repositories
+├── scripts/
+│   └── validate.py                            # Zero-dependency repository validator (Python 3 stdlib)
+├── AGENTS.md                                  # Editorial & verification rules for AI agents
+├── CONTRIBUTING.md                            # RFC lifecycle & public-mirror hygiene
+├── LICENSE                                    # Dual license (CC-BY-4.0 prose + MIT code/examples)
+└── README.md                                  # This overview and RFC status index
 ```
 
-## Integrate with your tools
+## Discussion & Feedback
 
-* [Set up project integrations](https://gitlab.com/ricebean-net/internal/rfcs/-/settings/integrations)
+Feedback on `Draft` RFCs — especially real-world usage reports, edge cases, and open questions — is welcome via **GitHub Discussions**, **Issues**, and **Pull Requests**.
 
-## Collaborate with your team
+To propose a new RFC or edit an existing one, read [`CONTRIBUTING.md`](CONTRIBUTING.md) and start from [`rfcs/0000-template.md`](rfcs/0000-template.md).
 
-* [Invite team members and collaborators](https://docs.gitlab.com/user/project/members/)
-* [Create a new merge request](https://docs.gitlab.com/user/project/merge_requests/creating_merge_requests/)
-* [Automatically close issues from merge requests](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically)
-* [Enable merge request approvals](https://docs.gitlab.com/user/project/merge_requests/approvals/)
-* [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+## Validation
 
-## Test and Deploy
+Run the optional zero-dependency validator (Python 3 standard library only):
 
-Use the built-in continuous integration in GitLab.
+```bash
+python3 scripts/validate.py
+```
 
-* [Get started with GitLab CI/CD](https://docs.gitlab.com/ci/quick_start/)
-* [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/user/application_security/sast/)
-* [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/topics/autodevops/requirements/)
-* [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/user/clusters/agent/)
-* [Set up protected environments](https://docs.gitlab.com/ci/environments/protected_environments/)
+It checks:
 
-***
+- Balanced and properly nested Markdown code fences across all `*.md` files.
+- RFC-0001 frontmatter and inline constraints on `examples/**/*.io.md`.
+- Relative link resolution across documentation files.
+- `README.md` RFC index synchronization with `rfcs/*.md`.
+- Public-mirror hygiene (no internal URLs or local paths).
 
-# Editing this README
+## License & Maintainer
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+Maintained by **[ricebean.net](https://ricebean.net)** (`ricebean.net software UG (haftungsbeschränkt)`).
 
-## Suggestions for a good README
+Dual-licensed under [`LICENSE`](LICENSE):
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
-
-## Name
-Choose a self-explaining name for your project.
-
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
-
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
-
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
-
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
-
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
-
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
-
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
-
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
-
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
-
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
-
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
-
-## License
-For open source projects, say how it is licensed.
-
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+- **Specification prose** (`rfcs/`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`): **CC-BY-4.0**
+- **Examples, snippets, and scripts** (`examples/`, `snippets/`, `scripts/`): **MIT**
