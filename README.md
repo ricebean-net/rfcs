@@ -6,7 +6,7 @@ Lightweight, pragmatic RFCs for human–AI software engineering workflows and co
 
 | ID | Title | Status | Created | Links |
 | --- | --- | --- | --- | --- |
-| `0001` | [Human-AI Markdown Interfaces (`*.io.md`)](rfcs/0001-human-ai-markdown-interfaces.md) | `Draft` | 2026-12-27 | [Short](https://ricebean.net/rfc/0001) · [Raw](https://raw.githubusercontent.com/ricebean-net/rfcs/main/rfcs/0001-human-ai-markdown-interfaces.md) · [Snippet](snippets/0001/AGENTS.md) · [Discuss](https://github.com/ricebean-net/rfcs/discussions/1) |
+| `0001` | [Human-AI Markdown Interfaces (`*.io.md`)](rfcs/0001-human-ai-markdown-interfaces.md) | `Draft` | 2026-12-27 | [Short](https://ricebean.net/rfc/0001) · [Raw](https://raw.githubusercontent.com/ricebean-net/rfcs/main/rfcs/0001-human-ai-markdown-interfaces.md) · [Snippet](snippets/0001/AGENTS.md) · [Examples](examples/0001/) · [Discuss](https://github.com/ricebean-net/rfcs/discussions/1) |
 
 **Lifecycle:** `Draft` → `Accepted` → `Superseded`
 

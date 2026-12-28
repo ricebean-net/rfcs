@@ -6,6 +6,7 @@ Instructions for AI agents working in the `rfcs` repository.
 
 - `rfcs/` — Specification documents (`0000-template.md`, `0001-human-ai-markdown-interfaces.md`, ...). Use 4-digit zero-padded, lowercase kebab-case filenames.
 - `snippets/<rfc-id>/` — Copy-paste snippets intended for consuming repositories (e.g., `snippets/0001/AGENTS.md`).
+- `examples/<rfc-id>/` — Full-length, anonymized real-world reference files illustrating an RFC (e.g., `examples/0001/`).
 - `README.md` — Repository overview and RFC status index table (`ID | Title | Status | Created`).
 - `CONTRIBUTING.md` — RFC lifecycle (`Draft` → `Accepted` → `Superseded`) and review process.
 
@@ -25,5 +26,5 @@ Instructions for AI agents working in the `rfcs` repository.
 ## Verification Before Finishing
 
 - Ensure all Markdown code fences are balanced and properly nested (use 4-backtick fences when wrapping content that contains 3-backtick blocks).
-- Ensure all relative links between `README.md`, `rfcs/`, and `snippets/` resolve cleanly.
+- Ensure all relative links between `README.md`, `rfcs/`, `snippets/`, and `examples/` resolve cleanly.
 - Keep diffs strictly scoped to the requested task; do not reformat unrelated sections or files.
