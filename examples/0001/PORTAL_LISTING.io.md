@@ -88,20 +88,6 @@ For full legal, privacy, security, and support information:
 
 ---
 
-## Definitions
-
-**Tab URL:** https://portal.example.com/studio/api_0123456789/publish/definitions
-
-> Endpoint definitions, schemas, security rules, and example payloads are managed via OpenAPI import under **Definitions → CI/CD → Import OpenAPI**.
-
-- **format:** `reference` | **source:** `openapi.yaml`
-
-- **OpenAPI Source of Truth:** [openapi.yaml](openapi.yaml) (upload directly under **CI/CD → Import OpenAPI**; after importing, verify the **Gateway** Base URL was not overwritten by `servers[0].url`).
-- **API ID:** `api_0123456789`
-- **API Version ID:** `apiversion_0123456789`
-
----
-
 ## Docs
 
 **Tab URL:** https://portal.example.com/studio/api_0123456789/publish/docs
