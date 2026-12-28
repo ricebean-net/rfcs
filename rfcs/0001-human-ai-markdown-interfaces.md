@@ -15,7 +15,7 @@ The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **
 
 ## Abstract
 
-`*.io.md` is a lightweight, pragmatic draft convention for **human-owned, AI-prepared data interfaces** using plain Markdown and Git, designed for immediate real-world validation with zero mandatory tooling. Every `*.io.md` file starts with a minimal YAML frontmatter header defining the file's `purpose` and `rules`. By default, **AI-prepared output lives strictly inside designated output fenced blocks (` ``` `)**, leaving surrounding human specification and human-authored reference code blocks read-only.
+`*.io.md` is a lightweight, pragmatic draft convention for **human-owned, AI-prepared data interfaces** using plain Markdown and Git, designed for immediate real-world validation with zero mandatory tooling. Every `*.io.md` file starts with a minimal Markdown header defining the file's **Purpose** and **Rules**. By default, **AI-prepared output lives strictly inside designated output fenced blocks (` ``` `)**, leaving surrounding human specification and human-authored reference code blocks read-only.
 
 AI agents **MUST** read and follow the header before processing or modifying a `*.io.md` file, unless explicitly instructed otherwise by the developer. Contract and file evolution are tracked natively in **Git**.
 
@@ -36,9 +36,9 @@ Software teams increasingly maintain Markdown files that are **not** ordinary fr
 ## 2. Core Principles
 
 1. **Human Ownership.** The human **always** owns the file, its structure, and its intent. The AI collaborates by preparing output strictly according to the human-defined contract.
-2. **Minimal, Self-Describing Header.** Keep the frontmatter small (2 standard keys: `purpose` and `rules`) so every `*.io.md` file defines its intent, grounding references, and behavioral rules directly.
+2. **Minimal, Self-Describing Header.** Keep the header small (2 standard fields: **Purpose** and **Rules**) so every `*.io.md` file defines its intent, grounding references, and behavioral rules directly.
 3. **Git-Native Evolution.** Interface files live in version control alongside the code they describe; commits, branches, tags, and `git diff` provide history, reviewability, and traceability.
-4. **Mandatory Read-Header-First Gate.** AI agents **MUST NOT** process, transform, or modify a `*.io.md` file without first reading and evaluating its YAML frontmatter header.
+4. **Mandatory Read-Header-First Gate.** AI agents **MUST NOT** process, transform, or modify a `*.io.md` file without first reading and evaluating its Markdown header.
 5. **Binding Contract with Explicit Developer Override.** Header declarations are strictly binding on AI agents **unless explicitly instructed otherwise by the developer** in the current request. Any override applies strictly to what the developer requested and leaves all remaining rules intact.
 6. **Designated Output Fences by Default.** Placing AI-prepared output only inside designated output fenced blocks (` ``` `) gives humans one-click copy-paste while keeping surrounding specification and human-authored reference code blocks read-only.
 
@@ -49,56 +49,55 @@ Software teams increasingly maintain Markdown files that are **not** ordinary fr
 - **Extension:** Interface files **MUST** use the compound suffix `*.io.md` (for example: `RELEASE.io.md`, `ARCHITECTURE_EXPORT.io.md`, `PORTAL_COPY.io.md`).
   - Keeping `.md` as the final suffix preserves native Markdown rendering, linting, and editor support.
   - Using `.io.md` signals the **Input (human specification) / Output (AI-prepared data)** boundary at a glance.
-- **Mandatory Header:** Every `*.io.md` file **MUST** begin on line 1 with a YAML frontmatter block delimited by `---` lines, containing at minimum `purpose`.
+- **Mandatory Header:** Every `*.io.md` file **MUST** begin on line 1 with a `> [!IMPORTANT]` Markdown callout block containing at minimum **Purpose:**.
 
 ---
 
-## 4. Header Contract Schema (YAML Frontmatter)
+## 4. Header Contract Schema
 
-The header stays intentionally minimal — **2 standard keys**, zero boilerplate.
+The header stays intentionally minimal — **2 standard fields**, zero boilerplate. Using a `> [!IMPORTANT]` Markdown callout (rather than YAML frontmatter) keeps multi-sentence descriptions and rule lists readable in repository previews, visually separates the contract from the body, supports inline code and links, and avoids YAML quoting edge cases.
 
 ### Reference Schema
 
-```yaml
----
-purpose: >
-  <What data this file prepares and who consumes it (human, agent, or both).>
-rules:
-  - <Grounding sources, file structure, read-only vs. writable overrides, scope, and quality rules>
----
+```markdown
+> [!IMPORTANT]
+> **Purpose:** <What data this file prepares and who consumes it (human, agent, or both).>
+>
+> **Rules:**
+> - <Grounding sources, file structure, read-only vs. writable overrides, scope, and quality rules>
 ```
 
 ### Field Definitions
 
-| Key | Requirement | Type | Description |
+| Field | Requirement | Format | Description |
 | --- | --- | --- | --- |
-| `purpose` | **MUST** | string | What data this interface prepares, why it exists, and who consumes it (human, downstream agent, or both). |
-| `rules` | **SHOULD** | list of strings | File-specific rules covering authoritative source references, scope limits, tone/quality requirements, and any explicit extensions or overrides to RFC-0001 defaults. |
+| **Purpose:** | **MUST** | paragraph | What data this interface prepares, why it exists, and who consumes it (human, downstream agent, or both). |
+| **Rules:** | **SHOULD** | bullet list | File-specific rules covering authoritative source references, scope limits, tone/quality requirements, and any explicit extensions or overrides to RFC-0001 defaults. Inline Markdown (code spans, links) **MAY** be used. |
 
 Contract and file evolution are tracked natively through Git history, diffs, and tags.
 
-**Avoid restating spec defaults:** `rules` **SHOULD NOT** repeat default RFC-0001 mechanics (such as editing only designated output fences, keeping frontmatter/headings read-only, not duplicating `reference` targets, or verifying constraints programmatically). Mention edit boundaries in `rules` only when extending or overriding the defaults.
+**Avoid restating spec defaults:** **Rules** **SHOULD NOT** repeat default RFC-0001 mechanics (such as editing only designated output fences, keeping the header and headings read-only, not duplicating `reference` targets, or verifying constraints programmatically). Mention edit boundaries in **Rules** only when extending or overriding the defaults.
 
-**Path resolution:** Relative file paths referenced in `rules` (or section-level `source` constraints) **SHOULD** resolve relative to the **repository root**. Paths prefixed with `./` or `../` resolve relative to the directory containing the `*.io.md` file.
+**Path resolution:** Relative file paths referenced in **Rules** (or section-level `source` constraints) **SHOULD** resolve relative to the **repository root**. Paths prefixed with `./` or `../` resolve relative to the directory containing the `*.io.md` file.
 
-Implementations **MAY** add custom keys (for example, `locale` or `target_platform`) only when a workflow genuinely needs them.
+Implementations **MAY** add custom bold-label fields (for example, **Locale:** or **Target Platform:**) inside the `> [!IMPORTANT]` header block only when a workflow genuinely needs them.
 
 ---
 
 ## 5. Body Conventions & Fenced Output Best Practice
 
-Because every file defines its own nuances in `rules`, `*.io.md` does **not** mandate a single body layout. However, the following default convention makes files immediately readable, safe to edit, and easy to parse:
+Because every file defines its own nuances in **Rules**, `*.io.md` does **not** mandate a single body layout. However, the following default convention makes files immediately readable, safe to edit, and easy to parse:
 
 ### Default Edit Boundary
 
 - **Designated output fences (writable by default):** A fenced code block (` ```text `, ` ```markdown `, ` ```json `, ` ```yaml `, or 4-backtick ```` fences when output contains inner 3-backtick blocks) is writable by AI when **at least one** of the following holds and it is **not** marked read-only:
   1. It is an empty placeholder fence.
   2. It immediately follows an inline constraint line (e.g., `- **format:** ...`).
-  3. It resides in a section explicitly designated as writable by header `rules`.
+  3. It resides in a section explicitly designated as writable by header **Rules**.
   - Designated output fences enable **one-click copy-paste**, keep AI output **visually distinct** from human instructions, and simplify automated extraction.
-  - *(A file's `rules` **MAY** explicitly override this default if a workflow requires unfenced Markdown output.)*
-- **Read-only content & human-authored reference fences:** Everything outside designated output fences — YAML frontmatter, headings, context links, blockquotes, constraint lines, human decision notes, and non-slot code blocks — is **read-only**.
-  - When including human-authored reference fences (example JSON, CLI commands, schemas), authors **SHOULD** append `readonly` or `example` to the fence info string (e.g., `` ```json readonly `` or `` ```bash example ``) or explicitly mark non-slot fences read-only in `rules`.
+  - *(A file's **Rules** **MAY** explicitly override this default if a workflow requires unfenced Markdown output.)*
+- **Read-only content & human-authored reference fences:** Everything outside designated output fences — the header block, headings, context links, blockquotes, constraint lines, human decision notes, and non-slot code blocks — is **read-only**.
+  - When including human-authored reference fences (example JSON, CLI commands, schemas), authors **SHOULD** append `readonly` or `example` to the fence info string (e.g., `` ```json readonly `` or `` ```bash example ``) or explicitly mark non-slot fences read-only in **Rules**.
   - AI agents **MUST NOT** modify fences tagged `readonly` or `example`, nor fences outside designated output slots, unless explicitly instructed by the developer.
 
 ### Initial Empty Placeholders
@@ -138,7 +137,7 @@ When authoring a new `*.io.md` file (or adding a new section or field), the huma
 ### Subsequent Passes & Manual Edits
 
 - **Default (overwrite in place):** When updating a `*.io.md` file on subsequent passes, AI agents overwrite designated output fences **in place** to match current sources and rules, relying on **`git diff`** so the human can review changes and keep or revert manual edits.
-- **Opt-in cautious mode:** If a file's `rules` explicitly request cautious updates (for example, preserving human-edited wording while facts remain accurate, or flagging conflicts before overwriting), agents **MUST** follow those rules instead of blind replacement.
+- **Opt-in cautious mode:** If a file's **Rules** explicitly request cautious updates (for example, preserving human-edited wording while facts remain accurate, or flagging conflicts before overwriting), agents **MUST** follow those rules instead of blind replacement.
 
 ### Optional Composable Primitives
 
@@ -150,7 +149,7 @@ When a file benefits from finer-grained per-section or per-slot instructions, au
    ```markdown
    - **format:** `plain-single-paragraph` | **max_chars:** `280` | **exclude:** `TermA, TermB`
    ```
-   Inline constraint lines are **optional** — omit repeated identical `- **format:**` lines when a uniform format and writable scope for all sections are already declared in `rules`.
+   Inline constraint lines are **optional** — omit repeated identical `- **format:**` lines when a uniform format and writable scope for all sections are already declared in **Rules**.
    Optional constraint keys **MAY** include:
    - `format` — Expected representation of the content inside the code fence.
    - `max_chars` / `min_chars` — Character-length bounds of the value (excluding outer code fences).
@@ -176,14 +175,14 @@ When a file benefits from finer-grained per-section or per-slot instructions, au
 
 Any AI agent interacting with a `*.io.md` file:
 
-1. **MUST** recognize `*.io.md` files by extension and read the **entire YAML frontmatter header** before processing, transforming, or editing the file.
+1. **MUST** recognize `*.io.md` files by extension and read the **entire `> [!IMPORTANT]` header block** before processing, transforming, or editing the file.
 2. **MUST** avoid guessing missing contracts: if a `*.io.md` file lacks a valid header or its instructions are contradictory or ambiguous, the agent **SHOULD** ask the developer for clarification before editing.
-3. **MUST NOT** modify the frontmatter header, human-owned structure outside designated output fences, any fence tagged `readonly` or `example`, or any non-slot code block **unless explicitly instructed by the developer** in the current request.
-4. **SHOULD** write prepared output only inside designated output fenced blocks (` ``` `) so responses are clearly distinguishable and easy to copy-paste (unless `rules` or the developer explicitly specifies otherwise). Agents **MUST** fill existing empty placeholder fences, **MUST NOT** insert new output fences into sections that do not declare one unless permitted by `rules` or explicitly instructed, and on subsequent passes **SHOULD** overwrite designated output fences in place (relying on `git diff` for human review) unless `rules` opt into cautious updates.
-5. **MUST** satisfy all `rules` (including any referenced source files or scope limits) and section-level constraints (`format`, `max_chars`, `exclude`, etc.).
+3. **MUST NOT** modify the header block, human-owned structure outside designated output fences, any fence tagged `readonly` or `example`, or any non-slot code block **unless explicitly instructed by the developer** in the current request.
+4. **SHOULD** write prepared output only inside designated output fenced blocks (` ``` `) so responses are clearly distinguishable and easy to copy-paste (unless **Rules** or the developer explicitly specifies otherwise). Agents **MUST** fill existing empty placeholder fences, **MUST NOT** insert new output fences into sections that do not declare one unless permitted by **Rules** or explicitly instructed, and on subsequent passes **SHOULD** overwrite designated output fences in place (relying on `git diff` for human review) unless **Rules** opt into cautious updates.
+5. **MUST** satisfy all **Rules** (including any referenced source files or scope limits) and section-level constraints (`format`, `max_chars`, `exclude`, etc.).
 6. **MUST**, when a developer explicitly overrides a header rule or read-only section, keep the override strictly scoped to what was requested and leave every other rule intact.
 7. **SHOULD** verify deterministic constraints **programmatically** rather than by LLM token estimation — LLMs cannot reliably count characters (`max_chars` / `min_chars`) or guarantee strict syntax on their own. When shell or scripting tools are available, agents **SHOULD** run a quick check for `max_chars` / `min_chars`, line breaks (`plain-single-paragraph`), `exclude` terms, JSON/YAML validity, and balanced fences before finishing; when execution tools are unavailable, agents **SHOULD** state that those checks were not programmatically verified.
-8. **SHOULD NOT**, when authoring or scaffolding a new `*.io.md` file, restate RFC-0001 defaults inside `rules`; keep `rules` focused on file-specific grounding sources, scope, domain quality rules, and any explicit overrides.
+8. **SHOULD NOT**, when authoring or scaffolding a new `*.io.md` file, restate RFC-0001 defaults inside **Rules**; keep **Rules** focused on file-specific grounding sources, scope, domain quality rules, and any explicit overrides.
 
 ### Recommended `AGENTS.md` Snippet
 
@@ -204,14 +203,13 @@ The three examples below illustrate how the same 2-field header and fenced AI ou
 ### Example 1: `RELEASE_BRIEF.io.md` (Constrained Publishing Brief)
 
 ````markdown
----
-purpose: >
-  Prepare consistent release communication copy for human review and publishing.
-rules:
-  - Ground all claims in CHANGELOG.md and README.md.
-  - Only announce features present in the latest CHANGELOG.md entry.
-  - Keep tone factual and concise; avoid hype adjectives.
----
+> [!IMPORTANT]
+> **Purpose:** Prepare consistent release communication copy for human review and publishing.
+>
+> **Rules:**
+> - Ground all claims in `CHANGELOG.md` and `README.md`.
+> - Only announce features present in the latest `CHANGELOG.md` entry.
+> - Keep tone factual and concise; avoid hype adjectives.
 
 ## Release Summary
 
@@ -245,15 +243,13 @@ v2.4.0 is out with streaming CSV exports, configurable retry backoff, and cleare
 ### Example 2: `SYSTEM_FACTS.io.md` (Cross-Repo AI-to-AI Factsheet Export)
 
 ````markdown
----
-purpose: >
-  Export verified runtime and architecture facts from this service repository
-  for a downstream documentation agent updating the central service catalog.
-rules:
-  - Only state facts verified directly in cmd/service/main.go, config/defaults.yaml, and deploy/regions.tf.
-  - Populate every section with concise, strictly factual Markdown bullet points.
-  - Keep team ownership, billing, and organizational policies out of scope.
----
+> [!IMPORTANT]
+> **Purpose:** Export verified runtime and architecture facts from this service repository for a downstream documentation agent updating the central service catalog.
+>
+> **Rules:**
+> - Only state facts verified directly in `cmd/service/main.go`, `config/defaults.yaml`, and `deploy/regions.tf`.
+> - Populate every section with concise, strictly factual Markdown bullet points.
+> - Keep team ownership, billing, and organizational policies out of scope.
 
 ## Runtime & Interface
 
@@ -280,15 +276,13 @@ rules:
 ### Example 3: `DESIGN_REVIEW.io.md` (Iterative Human-AI Review Collaboration)
 
 ````markdown
----
-purpose: >
-  Collect structured AI review findings against human-defined criteria
-  while keeping human decisions strictly untouched.
-rules:
-  - Ground findings in src/scheduler/ and docs/architecture.md.
-  - Reference concrete file paths or symbols for every finding.
-  - Flag unknowns explicitly instead of assuming intent.
----
+> [!IMPORTANT]
+> **Purpose:** Collect structured AI review findings against human-defined criteria while keeping human decisions strictly untouched.
+>
+> **Rules:**
+> - Ground findings in `src/scheduler/` and `docs/architecture.md`.
+> - Reference concrete file paths or symbols for every finding.
+> - Flag unknowns explicitly instead of assuming intent.
 
 ## Retry & Backoff Strategy
 
@@ -316,7 +310,7 @@ rules:
 
 Adoption of `*.io.md` requires **zero mandatory tooling** on Day 1. Because LLM token estimation cannot guarantee exact character counts or strict syntax, programmatic checks — either ad-hoc scripts run by an agent or lightweight CI linters — provide reliable verification when needed:
 
-1. Every `*.io.md` file begins with valid YAML frontmatter containing `purpose`.
+1. Every `*.io.md` file begins on line 1 with a `> [!IMPORTANT]` header block containing **Purpose:**.
 2. All fenced code blocks are balanced and properly nested.
 3. Unfulfilled empty placeholder fences can be flagged as a pre-publish check (ensuring every declared slot has been populated).
 4. Any declared per-section constraints on designated output fences are satisfied:
@@ -336,4 +330,4 @@ Items to evaluate as this draft matures:
 1. **Filename suffix ergonomics:** Evaluate how `*.io.md` behaves with existing IDE plugins, linters, and file-type associations across repositories.
 2. **Constraint syntax:** Confirm whether visible inline Markdown lines scale comfortably or if small per-section YAML blocks work better for richer rules.
 3. **Reference validator:** Build a tiny zero-dependency validator once real-world usage clarifies which checks provide the highest value.
-4. **Optional header extensions:** Evaluate whether real-world usage justifies standardizing optional keys such as `locale` or a dedicated machine-readable `sources` list.
+4. **Optional header extensions:** Evaluate whether real-world usage justifies standardizing optional header fields such as **Locale:** or a dedicated **Sources:** list.

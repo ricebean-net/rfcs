@@ -1,12 +1,9 @@
----
-purpose: >
-  Prepare copy-pasteable listing, documentation, and profile fields for
-  DocRender Cloud on the API Portal so the developer can publish updates
-  manually with consistent product copy.
-rules:
-  - Ground product, endpoint, parameter, and region claims in README.md, openapi.yaml, PRIVACY_FACTS.io.md, and deploy/variables.tf.
-  - "Scope strictly to DocRender Cloud (docrender-cloud): never attribute self-hosted ../docrender features (html2img, direct printer forwarding, browser UI) to DocRender Cloud; mention self-hosted editions only as separate products."
----
+> [!IMPORTANT]
+> **Purpose:** Prepare copy-pasteable listing, documentation, and profile fields for DocRender Cloud on the API Portal so the developer can publish updates manually with consistent product copy.
+>
+> **Rules:**
+> - Ground product, endpoint, parameter, and region claims in `README.md`, `openapi.yaml`, `PRIVACY_FACTS.io.md`, and `deploy/variables.tf`.
+> - Scope strictly to DocRender Cloud (`docrender-cloud`): never attribute self-hosted `../docrender` features (`html2img`, direct printer forwarding, browser UI) to DocRender Cloud; mention self-hosted editions only as separate products.
 
 # Hub Listing
 

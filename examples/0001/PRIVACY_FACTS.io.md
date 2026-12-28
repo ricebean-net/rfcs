@@ -1,14 +1,11 @@
----
-purpose: >
-  Provide verified, technical privacy and data-handling facts for DocRender
-  Cloud (docrender-cloud) so the developer or any external agent can generate
-  privacy policy sections, DPAs, and compliance documents.
-rules:
-  - Where possible, ground every bullet point strictly in repository sources (internal/server/server.go, internal/source/source.go, internal/render/pdf.go, internal/config/config.go, Dockerfile, deploy/main.tf, deploy/variables.tf, openapi.yaml, README.md).
-  - Explicitly mark any external platform behavior not verifiable from this repository (such as managed hosting or API gateway default log retention) as requiring manual verification rather than guessing.
-  - Populate every section with concise, strictly factual Markdown bullet points; each bullet point must represent one concrete fact to note in privacy documentation.
-  - "Scope strictly to DocRender Cloud (docrender-cloud): exclude site-wide legal boilerplate (controller identity, data subject rights, website cookies, support portal terms) and never attribute self-hosted ../docrender features (html2img, direct printer forwarding, browser UI) to docrender-cloud."
----
+> [!IMPORTANT]
+> **Purpose:** Provide verified, technical privacy and data-handling facts for DocRender Cloud (`docrender-cloud`) so the developer or any external agent can generate privacy policy sections, DPAs, and compliance documents.
+>
+> **Rules:**
+> - Where possible, ground every bullet point strictly in repository sources (`internal/server/server.go`, `internal/source/source.go`, `internal/render/pdf.go`, `internal/config/config.go`, `Dockerfile`, `deploy/main.tf`, `deploy/variables.tf`, `openapi.yaml`, `README.md`).
+> - Explicitly mark any external platform behavior not verifiable from this repository (such as managed hosting or API gateway default log retention) as requiring manual verification rather than guessing.
+> - Populate every section with concise, strictly factual Markdown bullet points; each bullet point must represent one concrete fact to note in privacy documentation.
+> - Scope strictly to DocRender Cloud (`docrender-cloud`): exclude site-wide legal boilerplate (controller identity, data subject rights, website cookies, support portal terms) and never attribute self-hosted `../docrender` features (`html2img`, direct printer forwarding, browser UI) to `docrender-cloud`.
 
 ## Data Processing Lifecycle
 
