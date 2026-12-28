@@ -7,6 +7,7 @@
 | **Status** | Draft |
 | **Author** | Dr. Stefan Meissner |
 | **Created** | 2026-12-27 |
+| **Discussion** | [GitHub Discussion #1](https://github.com/ricebean-net/rfcs/discussions/1) |
 
 The key words **MUST**, **MUST NOT**, **REQUIRED**, **SHALL**, **SHALL NOT**, **SHOULD**, **SHOULD NOT**, **RECOMMENDED**, **MAY**, and **OPTIONAL** in this document are to be interpreted as described in BCP 14 (RFC 2119 and RFC 8174) when, and only when, they appear in all capitals.
 
