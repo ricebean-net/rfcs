@@ -16,4 +16,4 @@ Feedback on `Draft` RFCs is welcome via **GitHub Discussions**, **Issues**, and 
 
 ## License
 
-Dual-licensed under [`LICENSE`](LICENSE): **CC-BY-4.0** for specification prose (`rfcs/`, `README.md`, `CONTRIBUTING.md`, `AGENTS.md`) and **MIT** for snippets (`snippets/`).
+Licensed under the [Apache License 2.0](LICENSE).
