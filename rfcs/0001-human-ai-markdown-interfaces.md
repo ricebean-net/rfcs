@@ -73,9 +73,11 @@ rules:
 | Key | Requirement | Type | Description |
 | --- | --- | --- | --- |
 | `purpose` | **MUST** | string | What data this interface prepares, why it exists, and who consumes it (human, downstream agent, or both). |
-| `rules` | **SHOULD** | list of strings | File-specific rules covering authoritative source references, structure notes, read-only vs. writable boundaries (extending or overriding the fenced-block default), scope limits, and formatting/content requirements. |
+| `rules` | **SHOULD** | list of strings | File-specific rules covering authoritative source references, scope limits, tone/quality requirements, and any explicit extensions or overrides to RFC-0001 defaults. |
 
 Contract and file evolution are tracked natively through Git history, diffs, and tags.
+
+**Avoid restating spec defaults:** `rules` **SHOULD NOT** repeat default RFC-0001 mechanics (such as editing only designated output fences, keeping frontmatter/headings read-only, not duplicating `reference` targets, or verifying constraints programmatically). Mention edit boundaries in `rules` only when extending or overriding the defaults.
 
 **Path resolution:** Relative file paths referenced in `rules` (or section-level `source` constraints) **SHOULD** resolve relative to the **repository root**. Paths prefixed with `./` or `../` resolve relative to the directory containing the `*.io.md` file.
 
@@ -148,6 +150,7 @@ When a file benefits from finer-grained per-section or per-slot instructions, au
    ```markdown
    - **format:** `plain-single-paragraph` | **max_chars:** `280` | **exclude:** `TermA, TermB`
    ```
+   Inline constraint lines are **optional** — omit repeated identical `- **format:**` lines when a uniform format and writable scope for all sections are already declared in `rules`.
    Optional constraint keys **MAY** include:
    - `format` — Expected representation of the content inside the code fence.
    - `max_chars` / `min_chars` — Character-length bounds of the value (excluding outer code fences).
@@ -180,6 +183,7 @@ Any AI agent interacting with a `*.io.md` file:
 5. **MUST** satisfy all `rules` (including any referenced source files or scope limits) and section-level constraints (`format`, `max_chars`, `exclude`, etc.).
 6. **MUST**, when a developer explicitly overrides a header rule or read-only section, keep the override strictly scoped to what was requested and leave every other rule intact.
 7. **SHOULD** verify deterministic constraints **programmatically** rather than by LLM token estimation — LLMs cannot reliably count characters (`max_chars` / `min_chars`) or guarantee strict syntax on their own. When shell or scripting tools are available, agents **SHOULD** run a quick check for `max_chars` / `min_chars`, line breaks (`plain-single-paragraph`), `exclude` terms, JSON/YAML validity, and balanced fences before finishing; when execution tools are unavailable, agents **SHOULD** state that those checks were not programmatically verified.
+8. **SHOULD NOT**, when authoring or scaffolding a new `*.io.md` file, restate RFC-0001 defaults inside `rules`; keep `rules` focused on file-specific grounding sources, scope, domain quality rules, and any explicit overrides.
 
 ### Recommended `AGENTS.md` Snippet
 
@@ -206,9 +210,7 @@ purpose: >
 rules:
   - Ground all claims in CHANGELOG.md and README.md.
   - Only announce features present in the latest CHANGELOG.md entry.
-  - Only update fenced value blocks below non-reference sections.
   - Keep tone factual and concise; avoid hype adjectives.
-  - Do not duplicate the full changelog when format is reference.
 ---
 
 ## Release Summary
@@ -249,13 +251,11 @@ purpose: >
   for a downstream documentation agent updating the central service catalog.
 rules:
   - Only state facts verified directly in cmd/service/main.go, config/defaults.yaml, and deploy/regions.tf.
-  - Write concise, factual bullet points inside each section's code block only.
+  - Populate every section with concise, strictly factual Markdown bullet points.
   - Keep team ownership, billing, and organizational policies out of scope.
 ---
 
 ## Runtime & Interface
-
-- **format:** `bullet-list`
 
 ```markdown
 - Stateless HTTP service exposing JSON endpoints on the port configured via `PORT`.
@@ -264,16 +264,12 @@ rules:
 
 ## Dependencies & Storage
 
-- **format:** `bullet-list`
-
 ```markdown
 - Zero external database or object-storage attachments; all request state is ephemeral.
 - Uses outbound HTTPS calls only when explicitly configured via runtime settings.
 ```
 
 ## Deployment Footprint
-
-- **format:** `bullet-list`
 
 ```markdown
 - Deployed as autoscaling containers across the regions listed in `deploy/regions.tf`.
@@ -290,8 +286,6 @@ purpose: >
   while keeping human decisions strictly untouched.
 rules:
   - Ground findings in src/scheduler/ and docs/architecture.md.
-  - Only write inside the fenced code block under each `### Findings` section.
-  - Never modify `### Criteria` or `### Decision` sections.
   - Reference concrete file paths or symbols for every finding.
   - Flag unknowns explicitly instead of assuming intent.
 ---
