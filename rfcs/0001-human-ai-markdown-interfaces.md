@@ -183,6 +183,7 @@ Any AI agent interacting with a `*.io.md` file:
 6. **MUST**, when a developer explicitly overrides a header rule or read-only section, keep the override strictly scoped to what was requested and leave every other rule intact.
 7. **SHOULD** verify deterministic constraints **programmatically** rather than by LLM token estimation — LLMs cannot reliably count characters (`max_chars` / `min_chars`) or guarantee strict syntax on their own. When shell or scripting tools are available, agents **SHOULD** run a quick check for `max_chars` / `min_chars`, line breaks (`plain-single-paragraph`), `exclude` terms, JSON/YAML validity, and balanced fences before finishing; when execution tools are unavailable, agents **SHOULD** state that those checks were not programmatically verified.
 8. **SHOULD NOT**, when authoring or scaffolding a new `*.io.md` file, restate RFC-0001 defaults inside **Rules**; keep **Rules** focused on file-specific grounding sources, scope, domain quality rules, and any explicit overrides.
+9. **MUST**, when reading or consuming a `*.io.md` file as input to a downstream task, use the `> [!IMPORTANT]` header for **Purpose** and scope boundaries, use headings as semantic keys, and treat designated output fenced blocks (plus `format: reference` targets) as the authoritative prepared payload (unless **Rules** explicitly declare unfenced output). Consuming agents **MUST NOT** treat `>` authoring prompts, inline constraint lines, or `readonly`/`example` fences as prepared output data, and **MUST** treat empty placeholder fences as unpopulated/missing data rather than fabricating values or interpreting them as "none" (flagging missing data to the developer when needed).
 
 ### Recommended `AGENTS.md` Snippet
 
@@ -193,6 +194,8 @@ Repositories adopting this RFC can include this concise rule in `AGENTS.md`:
 
 - **MUST** read and follow [RFC-0001](https://raw.githubusercontent.com/ricebean-net/rfcs/main/rfcs/0001-human-ai-markdown-interfaces.md) before processing or editing any `*.io.md` file; if you cannot access the spec or a requirement is ambiguous, ask the developer before editing.
 ```
+
+For offline, CI, or air-gapped environments where remote URLs are unreachable, vendor `0001-human-ai-markdown-interfaces.md` locally in the repository (for example, under `docs/rfcs/`) and point the `AGENTS.md` link to the local file instead of the remote URL.
 
 ---
 
